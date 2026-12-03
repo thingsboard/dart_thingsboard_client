@@ -206,6 +206,7 @@ void main() {
             requestOptions: requestOptions,
           ),
         );
+        expect(error, isA<ConnectionFailedError>());
         expect(error.message, equals('Unable to connect'));
         expect(error.errorCode, equals(ThingsBoardErrorCode.general));
       },
@@ -218,6 +219,7 @@ void main() {
           requestOptions: requestOptions,
         ),
       );
+      expect(error, isA<ConnectionFailedError>());
       expect(error.message, equals('Unable to connect'));
     });
 
@@ -228,6 +230,7 @@ void main() {
           error: const SocketException('Connection refused'),
         ),
       );
+      expect(error, isA<ConnectionFailedError>());
       expect(error.message, equals('Unable to connect'));
     });
 
@@ -259,6 +262,7 @@ void main() {
           requestOptions: requestOptions,
         ),
       );
+      expect(error, isNot(isA<ConnectionFailedError>()));
       expect(error.message, isNot(equals('Unable to connect')));
     });
   });
@@ -283,7 +287,7 @@ void main() {
       );
     });
 
-    test('is false for 403, 5xx and connection errors', () {
+    test('is false for 403, 5xx, connection errors and a missing token', () {
       expect(
         ThingsboardError(
           status: 403,
@@ -298,13 +302,8 @@ void main() {
         ).isUnauthorized,
         isFalse,
       );
-      expect(
-        ThingsboardError(
-          message: 'Unable to connect',
-          errorCode: ThingsBoardErrorCode.general,
-        ).isUnauthorized,
-        isFalse,
-      );
+      expect(ConnectionFailedError().isUnauthorized, isFalse);
+      expect(MissingTokenError().isUnauthorized, isFalse);
     });
   });
 }
