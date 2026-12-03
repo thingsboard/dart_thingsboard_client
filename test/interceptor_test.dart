@@ -89,6 +89,21 @@ void main() {
     });
   });
 
+  group('no token', () {
+    setUp(() {
+      client = ThingsboardClient('http://localhost:8080');
+      setMockAdapter(client, mockAdapter);
+    });
+
+    test('a request that needs a token fails without being sent', () async {
+      await expectLater(
+        client.get('/api/devices'),
+        throwsA(isA<MissingTokenError>()),
+      );
+      expect(mockAdapter.requestedPaths, isEmpty);
+    });
+  });
+
   group('no auth on login path', () {
     setUp(() {
       client = ThingsboardClient('http://localhost:8080');

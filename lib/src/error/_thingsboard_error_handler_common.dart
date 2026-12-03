@@ -42,20 +42,12 @@ ThingsboardError convertToThingsboardError(
         } catch (_) {}
       }
     } else if (_isConnectionFailure(error)) {
-      tbError = ThingsboardError(
-        error: error,
-        message: 'Unable to connect',
-        errorCode: ThingsBoardErrorCode.general,
-      );
+      tbError = ConnectionFailedError(error: error);
     } else if (error.error != null) {
       if (error.error is ThingsboardError) {
         tbError = error.error as ThingsboardError;
       } else if (isSocketException(error.error)) {
-        tbError = ThingsboardError(
-          error: error,
-          message: 'Unable to connect',
-          errorCode: ThingsBoardErrorCode.general,
-        );
+        tbError = ConnectionFailedError(error: error);
       } else {
         tbError = ThingsboardError(
           error: error,

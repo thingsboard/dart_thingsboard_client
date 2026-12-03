@@ -1,3 +1,7 @@
+## 5.1.0
+
+- New: `ConnectionFailedError` and `MissingTokenError`, subclasses of `ThingsboardError`. A request that got no answer from the server and a request made without a JWT token can now be recognised by type (`e is ConnectionFailedError`) instead of by message. Their `message`, `errorCode` and `status` are unchanged: "Unable to connect" with `general`, and "Unauthorized!" with neither.
+
 ## 5.0.0
 
 ThingsBoard CE and PE are now one product, and `thingsboard_client` is its single Dart client. It replaces `thingsboard_pe_client`, which is discontinued: its last version, 5.0.0, only re-exports this package. See [MIGRATION.md](MIGRATION.md) for upgrading from `thingsboard_client` 4.x or `thingsboard_pe_client` 4.4.x.

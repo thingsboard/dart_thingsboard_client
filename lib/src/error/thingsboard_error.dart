@@ -114,3 +114,26 @@ class UnsupportedServerVersionError extends ThingsboardError {
   final String serverVersion;
   final String minVersion;
 }
+
+/// A request that got no answer from the server: the connection could not be
+/// made or timed out, or the socket failed while the request was under way.
+///
+/// Its [message] is `Unable to connect`, it has no [status], and [error] is
+/// the failed `DioException`.
+class ConnectionFailedError extends ThingsboardError {
+  ConnectionFailedError({super.error})
+    : super(
+        message: 'Unable to connect',
+        errorCode: ThingsBoardErrorCode.general,
+      );
+}
+
+/// A request that needs the user's JWT token while the client has none and no
+/// token refresh is under way, typically because no user is signed in. The
+/// request is not sent.
+///
+/// Its [message] is `Unauthorized!` and it has no [status] or [errorCode], so
+/// [isUnauthorized] is false: the server did not reject anything.
+class MissingTokenError extends ThingsboardError {
+  MissingTokenError() : super(message: 'Unauthorized!');
+}
