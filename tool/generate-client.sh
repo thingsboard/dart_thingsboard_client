@@ -89,7 +89,7 @@ edition_server_version() {
 # Package version; it follows its own semver, independent of edition_server_version.
 edition_version() {
   case "$1" in
-    onprem) echo "5.0.0" ;;
+    onprem) echo "5.1.0" ;;
   esac
 }
 
