@@ -116,7 +116,8 @@ class UnsupportedServerVersionError extends ThingsboardError {
 }
 
 /// A request that got no answer from the server: the connection could not be
-/// made or timed out, or the socket failed while the request was under way.
+/// made or timed out while connecting, or the socket failed while the request
+/// was under way. A receive or send timeout is not a [ConnectionFailedError].
 ///
 /// Its [message] is `Unable to connect`, it has no [status], and [error] is
 /// the failed `DioException`.
