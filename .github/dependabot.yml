@@ -4,6 +4,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # pubspec.yaml is written by tool/generate-client.sh, so Dependabot only
+    # updates pubspec.lock. A version outside the bounds needs a script change.
+    versioning-strategy: lockfile-only
+    groups:
+      # Released together; the generator writes the code the runtime reads.
+      built-value:
+        patterns:
+          - built_value
+          - built_value_generator
   - package-ecosystem: github-actions
     directory: /
     schedule:
