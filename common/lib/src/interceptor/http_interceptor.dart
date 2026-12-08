@@ -70,11 +70,7 @@ class HttpInterceptor extends Interceptor {
         }
         if (_tbClient.getJwtToken() == null &&
             !_tbClient.refreshTokenPending()) {
-          return _handleRequestError(
-            options,
-            handler,
-            ThingsboardError(message: 'Unauthorized!'),
-          );
+          return _handleRequestError(options, handler, MissingTokenError());
         } else if (!_tbClient.isJwtTokenValid()) {
           return _handleRequestError(
             options,
